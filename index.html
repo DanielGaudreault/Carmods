@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2017 Honda Civic LX - Upgrade Configurator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: #1a1a1a;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #ff7a00;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.8;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .car-display {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .car-wireframe {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, #e8f4f8, #ffffff);
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .car-part {
+            position: absolute;
+            border: 2px dashed #ff7a00;
+            background: rgba(255, 122, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .car-part:hover {
+            background: rgba(255, 122, 0, 0.2);
+        }
+
+        .wheels { width: 80px; height: 80px; bottom: 20px; }
+        .front-left-wheel { left: 100px; }
+        .front-right-wheel { right: 100px; }
+        .rear-left-wheel { left: 280px; }
+        .rear-right-wheel { right: 280px; }
+
+        .spoiler { width: 200px; height: 30px; top: 80px; left: 50%; transform: translateX(-50%); }
+        .exhaust { width: 60px; height: 20px; bottom: 20px; right: 50px; }
+        .lights { width: 120px; height: 40px; top: 40px; }
+        .front-lights { left: 80px; }
+        .rear-lights { right: 80px; }
+
+        .upgrades-panel {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .category {
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff7a00;
+        }
+
+        .upgrade-option {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .upgrade-option:hover {
+            border-color: #ff7a00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.2);
+        }
+
+        .upgrade-option.selected {
+            border-color: #ff7a00;
+            background: rgba(255, 122, 0, 0.05);
+        }
+
+        .upgrade-info {
+            flex-grow: 1;
+        }
+
+        .upgrade-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .upgrade-price {
+            color: #ff7a00;
+            font-weight: bold;
+        }
+
+        .upgrade-description {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .summary {
+            background: #1a1a1a;
+            color: white;
+            padding: 25px;
+            border-top: 3px solid #ff7a00;
+        }
+
+        .total-cost {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #ff7a00;
+        }
+
+        .selected-upgrades {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .upgrade-item {
+            background: #2a2a2a;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .reset-btn {
+            background: #ff7a00;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: #e56a00;
+        }
+
+        .part-highlight {
+            animation: pulse 1s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { background: rgba(255, 122, 0, 0.1); }
+            50% { background: rgba(255, 122, 0, 0.3); }
+            100% { background: rgba(255, 122, 0, 0.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>2017 Honda Civic LX</h1>
+            <div class="subtitle">Custom Upgrade Configurator</div>
+        </header>
+
+        <div class="main-content">
+            <div class="car-display">
+                <div class="car-wireframe" id="carWireframe">
+                    <!-- Wheels -->
+                    <div class="car-part wheels front-left-wheel" data-part="wheels"></div>
+                    <div class="car-part wheels front-right-wheel" data-part="wheels"></div>
+                    <div class="car-part wheels rear-left-wheel" data-part="wheels"></div>
+                    <div class="car-part wheels rear-right-wheel" data-part="wheels"></div>
+                    
+                    <!-- Spoiler -->
+                    <div class="car-part spoiler" data-part="spoiler"></div>
+                    
+                    <!-- Exhaust -->
+                    <div class="car-part exhaust" data-part="exhaust"></div>
+                    
+                    <!-- Lights -->
+                    <div class="car-part lights front-lights" data-part="lights"></div>
+                    <div class="car-part lights rear-lights" data-part="lights"></div>
+                </div>
+                <div class="car-specs">
+                    <h3>Base Model: 2017 Honda Civic LX</h3>
+                    <p>2.0L 4-cylinder Engine • 158 HP • 138 lb-ft Torque</p>
+                </div>
+            </div>
+
+            <div class="upgrades-panel">
+                <div class="category">
+                    <h3>Wheels & Tires</h3>
+                    <div class="upgrade-option" data-category="wheels" data-price="800">
+                        <div class="upgrade-info">
+                            <div class="upgrade-name">18" Sport Alloy Wheels</div>
+                            <div class="upgrade-description">Lightweight alloy wheels with performance tires</div>
+                        </div>
+                        <div class="upgrade-price">$800</div>
+                    </div>
+                    <div class="upgrade-option" data-category="wheels" data-price="1200">
+                        <div class="upgrade-info">
+                            <div class="upgrade-name">19" Racing Rims</div>
+                            <div class="upgrade-description">Premium forged aluminum with low-profile tires</div>
+                        </div>
+                        <div class="upgrade-price">$1,200</div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h3>Performance</h3>
+                    <div class="upgrade-option" data-category="exhaust" data-price="450">
+                        <div class="upgrade-info">
+                            <div class="upgrade-name">Sport Exhaust System</div>
+                            <div class="upgrade-description">Enhanced sound and slight performance boost</div>
+                        </div>
+                        <div class="upgrade-price">$450</div>
+                    </div>
+                    <div class="upgrade-option" data-category="engine" data-price="1200">
+                        <div class="upgrade-info">
+                            <div class="upgrade-name">ECU Tuning Chip</div>
+                            <div class="upgrade-description">+15 HP gain with optimized fuel mapping</div>
+                        </div>
+                        <div class="upgrade-price">$1,200</div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h3>Exterior</h3>
+                    <div class="upgrade-option" data-category="spoiler" data-price="300">
+                        <div class="upgrade-info">
+                            <div class="upgrade-name">Rear Spoiler</div>
+                            <div class="upgrade-description">Adds downforce and sporty appearance</div>
+                        </div>
+                        <div class="upgrade-price">$300</div>
+                    </div>
+                    <div class="upgrade-option" data-category="lights" data-price="600">
+                        <div class="upgrade-info">
+                            <div class="upgrade-name">LED Lighting Package</div>
+                            <div class="upgrade-description">Upgraded headlights and taillights</div>
+                        </div>
+                        <div class="upgrade-price">$600</div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h3>Interior</h3>
+                    <div class="upgrade-option" data-category="seats" data-price="750">
+                        <div class="upgrade-info">
+                            <div class="upgrade-name">Sport Seats</div>
+                            <div class="upgrade-description">Leather-wrapped with enhanced bolstering</div>
+                        </div>
+                        <div class="upgrade-price">$750</div>
+                    </div>
+                    <div class="upgrade-option" data-category="audio" data-price="900">
+                        <div class="upgrade-info">
+                            <div class="upgrade-name">Premium Audio System</div>
+                            <div class="upgrade-description">8-speaker setup with amplified subwoofer</div>
+                        </div>
+                        <div class="upgrade-price">$900</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary">
+            <div class="total-cost" id="totalCost">Total: $0</div>
+            <div class="selected-upgrades" id="selectedUpgrades">
+                <!-- Selected upgrades will appear here -->
+            </div>
+            <button class="reset-btn" onclick="resetSelections()">Reset All Upgrades</button>
+        </div>
+    </div>
+
+    <script>
+        let totalCost = 0;
+        const selectedUpgrades = {};
+        const partElements = document.querySelectorAll('.car-part');
+        const upgradeOptions = document.querySelectorAll('.upgrade-option');
+
+        // Initialize
+        updateSummary();
+
+        // Add click events to upgrade options
+        upgradeOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                const price = parseInt(this.getAttribute('data-price'));
+                
+                // Remove selected class from other options in same category
+                document.querySelectorAll(`.upgrade-option[data-category="${category}"]`).forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                
+                // Update selection and cost
+                selectedUpgrades[category] = {
+                    name: this.querySelector('.upgrade-name').textContent,
+                    price: price
+                };
+                
+                updateTotalCost();
+                updateSummary();
+                highlightPart(category);
+            });
+        });
+
+        // Add hover effects to car parts
+        partElements.forEach(part => {
+            part.addEventListener('mouseenter', function() {
+                const partType = this.getAttribute('data-part');
+                highlightPart(partType);
+            });
+        });
+
+        function highlightPart(partType) {
+            // Remove all highlights first
+            partElements.forEach(part => {
+                part.classList.remove('part-highlight');
+            });
+            
+            // Highlight relevant parts
+            const relevantParts = document.querySelectorAll(`.car-part[data-part="${partType}"]`);
+            relevantParts.forEach(part => {
+                part.classList.add('part-highlight');
+            });
+        }
+
+        function updateTotalCost() {
+            totalCost = Object.values(selectedUpgrades).reduce((sum, upgrade) => sum + upgrade.price, 0);
+            document.getElementById('totalCost').textContent = `Total: $${totalCost}`;
+        }
+
+        function updateSummary() {
+            const container = document.getElementById('selectedUpgrades');
+            container.innerHTML = '';
+            
+            Object.entries(selectedUpgrades).forEach(([category, upgrade]) => {
+                const item = document.createElement('div');
+                item.className = 'upgrade-item';
+                item.innerHTML = `
+                    <strong>${upgrade.name}</strong><br>
+                    <span>$${upgrade.price}</span>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function resetSelections() {
+            // Clear all selections
+            upgradeOptions.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Reset data
+            Object.keys(selectedUpgrades).forEach(key => {
+                delete selectedUpgrades[key];
+            });
+            
+            totalCost = 0;
+            updateTotalCost();
+            updateSummary();
+            
+            // Remove highlights
+            partElements.forEach(part => {
+                part.classList.remove('part-highlight');
+            });
+        }
+    </script>
+</body>
+</html>
