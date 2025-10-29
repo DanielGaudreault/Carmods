@@ -3,135 +3,327 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2017 Honda Civic LX - Upgrade Configurator</title>
+    <title>2017 Honda Civic LX - Ultimate Upgrade Configurator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --honda-blue: #003366;
+            --honda-red: #e40521;
+            --honda-silver: #e8e8e8;
+            --accent: #ff7a00;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
         }
 
         body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%);
+            color: white;
             min-height: 100vh;
             padding: 20px;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
             overflow: hidden;
+            backdrop-filter: blur(10px);
         }
 
         header {
-            background: #1a1a1a;
+            background: linear-gradient(to right, var(--dark), var(--honda-blue));
             color: white;
-            padding: 30px;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .logo-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .logo-text .subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .base-specs {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 20px;
+            border-radius: 10px;
             text-align: center;
         }
 
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            color: #ff7a00;
-        }
-
-        .subtitle {
-            font-size: 1.2em;
-            opacity: 0.8;
+        .spec-highlight {
+            color: var(--accent);
+            font-weight: bold;
         }
 
         .main-content {
             display: grid;
-            grid-template-columns: 1fr 400px;
+            grid-template-columns: 1fr 450px;
             gap: 30px;
             padding: 30px;
         }
 
-        .car-display {
-            background: #f8f9fa;
+        .car-section {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .view-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .view-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-btn.active {
+            background: var(--accent);
+        }
+
+        .view-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .car-display-container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, rgba(50, 50, 70, 0.8) 0%, rgba(20, 20, 30, 0.9) 100%);
             border-radius: 10px;
-            padding: 20px;
-            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
         }
 
         .car-wireframe {
-            width: 100%;
-            height: 400px;
-            background: linear-gradient(45deg, #e8f4f8, #ffffff);
-            border: 2px solid #ddd;
-            border-radius: 10px;
+            width: 90%;
+            height: 300px;
             position: relative;
-            margin-bottom: 20px;
+        }
+
+        /* Car Wireframe Parts */
+        .car-body {
+            position: absolute;
+            width: 80%;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px 15px 5px 5px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .car-roof {
+            position: absolute;
+            width: 50%;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px 10px 0 0;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .windshield {
+            position: absolute;
+            width: 48%;
+            height: 40px;
+            background: rgba(100, 180, 255, 0.1);
+            border: 2px solid rgba(100, 180, 255, 0.5);
+            border-radius: 5px 5px 0 0;
+            top: 37%;
+            left: 50%;
+            transform: translateX(-50%);
         }
 
         .car-part {
             position: absolute;
-            border: 2px dashed #ff7a00;
+            border: 2px dashed rgba(255, 122, 0, 0.7);
             background: rgba(255, 122, 0, 0.1);
             transition: all 0.3s ease;
             cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            z-index: 10;
         }
 
         .car-part:hover {
             background: rgba(255, 122, 0, 0.2);
+            z-index: 20;
         }
 
-        .wheels { width: 80px; height: 80px; bottom: 20px; }
-        .front-left-wheel { left: 100px; }
-        .front-right-wheel { right: 100px; }
-        .rear-left-wheel { left: 280px; }
-        .rear-right-wheel { right: 280px; }
+        .wheel {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+        }
 
-        .spoiler { width: 200px; height: 30px; top: 80px; left: 50%; transform: translateX(-50%); }
-        .exhaust { width: 60px; height: 20px; bottom: 20px; right: 50px; }
-        .lights { width: 120px; height: 40px; top: 40px; }
-        .front-lights { left: 80px; }
-        .rear-lights { right: 80px; }
+        .front-left-wheel { left: 15%; }
+        .front-right-wheel { right: 15%; }
+        .rear-left-wheel { left: 65%; }
+        .rear-right-wheel { right: 65%; }
+
+        .spoiler {
+            width: 120px;
+            height: 20px;
+            top: 28%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px 5px 0 0;
+        }
+
+        .exhaust {
+            width: 40px;
+            height: 15px;
+            bottom: 12%;
+            right: 10%;
+            border-radius: 3px;
+        }
+
+        .headlights {
+            width: 80px;
+            height: 30px;
+            top: 45%;
+            border-radius: 5px;
+        }
+
+        .front-headlights { left: 5%; }
+        .rear-lights { 
+            right: 5%; 
+            background: rgba(255, 50, 50, 0.2);
+            border-color: rgba(255, 50, 50, 0.7);
+        }
+
+        .side-mirror {
+            width: 25px;
+            height: 20px;
+            top: 42%;
+            border-radius: 10px 3px 3px 10px;
+        }
+
+        .left-mirror { left: 2%; }
+        .right-mirror { right: 2%; }
+
+        .grille {
+            width: 120px;
+            height: 25px;
+            top: 52%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
 
         .upgrades-panel {
-            background: #f8f9fa;
-            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
             padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 800px;
+            overflow-y: auto;
         }
 
         .category {
-            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid var(--accent);
         }
 
         h3 {
-            color: #333;
+            color: var(--accent);
             margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #ff7a00;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        h3 i {
+            font-size: 1.2rem;
+        }
+
+        .upgrade-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
         }
 
         .upgrade-option {
-            background: white;
+            background: rgba(255, 255, 255, 0.08);
             padding: 15px;
-            margin-bottom: 10px;
             border-radius: 8px;
             cursor: pointer;
-            border: 2px solid #e9ecef;
+            border: 2px solid transparent;
             transition: all 0.3s ease;
             display: flex;
-            justify-content: between;
+            justify-content: space-between;
             align-items: center;
         }
 
         .upgrade-option:hover {
-            border-color: #ff7a00;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-3px);
         }
 
         .upgrade-option.selected {
-            border-color: #ff7a00;
-            background: rgba(255, 122, 0, 0.05);
+            border-color: var(--accent);
+            background: rgba(255, 122, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.2);
         }
 
         .upgrade-info {
@@ -140,67 +332,135 @@
 
         .upgrade-name {
             font-weight: bold;
-            color: #333;
+            color: white;
+            font-size: 1.1rem;
         }
 
         .upgrade-price {
-            color: #ff7a00;
+            color: var(--accent);
             font-weight: bold;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            margin-left: 15px;
         }
 
         .upgrade-description {
             font-size: 0.9em;
-            color: #666;
+            color: #aaa;
             margin-top: 5px;
         }
 
-        .summary {
-            background: #1a1a1a;
-            color: white;
+        .upgrade-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+            font-size: 0.85rem;
+        }
+
+        .stat {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px 8px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat i {
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        .summary-panel {
+            background: linear-gradient(to right, var(--dark), var(--honda-blue));
             padding: 25px;
-            border-top: 3px solid #ff7a00;
+            border-top: 3px solid var(--accent);
         }
 
         .total-cost {
-            font-size: 1.5em;
+            font-size: 1.8rem;
             font-weight: bold;
             text-align: center;
-            margin-bottom: 15px;
-            color: #ff7a00;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
         }
 
         .selected-upgrades {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
+            margin-bottom: 25px;
         }
 
         .upgrade-item {
-            background: #2a2a2a;
-            padding: 10px;
-            border-radius: 5px;
-            font-size: 0.9em;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .upgrade-item-name {
+            font-weight: bold;
+        }
+
+        .upgrade-item-price {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
         }
 
         .reset-btn {
-            background: #ff7a00;
+            background: rgba(255, 255, 255, 0.1);
             color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-size: 1em;
-            cursor: pointer;
-            margin-top: 20px;
-            width: 100%;
-            transition: background 0.3s ease;
+        }
+
+        .purchase-btn {
+            background: var(--accent);
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
 
         .reset-btn:hover {
-            background: #e56a00;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .purchase-btn:hover {
+            background: #ff8c29;
         }
 
         .part-highlight {
-            animation: pulse 1s ease-in-out;
+            animation: pulse 1.5s ease-in-out infinite;
+            z-index: 15;
         }
 
         @keyframes pulse {
@@ -208,131 +468,328 @@
             50% { background: rgba(255, 122, 0, 0.3); }
             100% { background: rgba(255, 122, 0, 0.1); }
         }
+
+        /* Performance Meter */
+        .performance-meter {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .meter-title {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .meter-item {
+            margin-bottom: 12px;
+        }
+
+        .meter-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .meter-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .selected-upgrades {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .car-wireframe {
+                transform: scale(0.9);
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>2017 Honda Civic LX</h1>
-            <div class="subtitle">Custom Upgrade Configurator</div>
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <div class="logo-text">
+                    <h1>2017 Honda Civic LX</h1>
+                    <div class="subtitle">Ultimate Upgrade Configurator</div>
+                </div>
+            </div>
+            <div class="base-specs">
+                Base Model: <span class="spec-highlight">2.0L I4 Engine</span> • 
+                <span class="spec-highlight">158 HP</span> • 
+                <span class="spec-highlight">138 lb-ft Torque</span> • 
+                <span class="spec-highlight">CVT Transmission</span>
+            </div>
         </header>
 
         <div class="main-content">
-            <div class="car-display">
-                <div class="car-wireframe" id="carWireframe">
-                    <!-- Wheels -->
-                    <div class="car-part wheels front-left-wheel" data-part="wheels"></div>
-                    <div class="car-part wheels front-right-wheel" data-part="wheels"></div>
-                    <div class="car-part wheels rear-left-wheel" data-part="wheels"></div>
-                    <div class="car-part wheels rear-right-wheel" data-part="wheels"></div>
-                    
-                    <!-- Spoiler -->
-                    <div class="car-part spoiler" data-part="spoiler"></div>
-                    
-                    <!-- Exhaust -->
-                    <div class="car-part exhaust" data-part="exhaust"></div>
-                    
-                    <!-- Lights -->
-                    <div class="car-part lights front-lights" data-part="lights"></div>
-                    <div class="car-part lights rear-lights" data-part="lights"></div>
+            <div class="car-section">
+                <div class="view-controls">
+                    <button class="view-btn active"><i class="fas fa-external-link-alt"></i> Exterior</button>
+                    <button class="view-btn"><i class="fas fa-tachometer-alt"></i> Performance</button>
+                    <button class="view-btn"><i class="fas fa-couch"></i> Interior</button>
                 </div>
-                <div class="car-specs">
-                    <h3>Base Model: 2017 Honda Civic LX</h3>
-                    <p>2.0L 4-cylinder Engine • 158 HP • 138 lb-ft Torque</p>
+                
+                <div class="car-display-container">
+                    <div class="car-wireframe">
+                        <!-- Car Structure -->
+                        <div class="car-body"></div>
+                        <div class="car-roof"></div>
+                        <div class="windshield"></div>
+                        
+                        <!-- Interactive Parts -->
+                        <div class="car-part wheel front-left-wheel" data-part="wheels">WHEEL</div>
+                        <div class="car-part wheel front-right-wheel" data-part="wheels">WHEEL</div>
+                        <div class="car-part wheel rear-left-wheel" data-part="wheels">WHEEL</div>
+                        <div class="car-part wheel rear-right-wheel" data-part="wheels">WHEEL</div>
+                        
+                        <div class="car-part spoiler" data-part="spoiler">SPOILER</div>
+                        <div class="car-part exhaust" data-part="exhaust">EXHAUST</div>
+                        
+                        <div class="car-part headlights front-headlights" data-part="lights">HEADLIGHTS</div>
+                        <div class="car-part headlights rear-lights" data-part="lights">TAILLIGHTS</div>
+                        
+                        <div class="car-part side-mirror left-mirror" data-part="mirrors">MIRROR</div>
+                        <div class="car-part side-mirror right-mirror" data-part="mirrors">MIRROR</div>
+                        
+                        <div class="car-part grille" data-part="grille">GRILLE</div>
+                    </div>
+                </div>
+                
+                <div class="performance-meter">
+                    <div class="meter-title">PERFORMANCE METRICS</div>
+                    <div class="meter-item">
+                        <div class="meter-label">
+                            <span>Horsepower</span>
+                            <span id="hp-value">158 HP</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="hp-meter" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    <div class="meter-item">
+                        <div class="meter-label">
+                            <span>Torque</span>
+                            <span id="torque-value">138 lb-ft</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="torque-meter" style="width: 40%"></div>
+                        </div>
+                    </div>
+                    <div class="meter-item">
+                        <div class="meter-label">
+                            <span>Handling</span>
+                            <span id="handling-value">Standard</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="handling-meter" style="width: 50%"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div class="upgrades-panel">
                 <div class="category">
-                    <h3>Wheels & Tires</h3>
-                    <div class="upgrade-option" data-category="wheels" data-price="800">
-                        <div class="upgrade-info">
-                            <div class="upgrade-name">18" Sport Alloy Wheels</div>
-                            <div class="upgrade-description">Lightweight alloy wheels with performance tires</div>
+                    <h3><i class="fas fa-cog"></i> Performance Upgrades</h3>
+                    <div class="upgrade-options">
+                        <div class="upgrade-option" data-category="engine" data-price="1200" data-hp="15" data-torque="10">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">ECU Performance Tune</div>
+                                <div class="upgrade-description">Optimized engine mapping for increased power</div>
+                                <div class="upgrade-stats">
+                                    <div class="stat"><i class="fas fa-horse-head"></i> +15 HP</div>
+                                    <div class="stat"><i class="fas fa-bolt"></i> +10 lb-ft Torque</div>
+                                </div>
+                            </div>
+                            <div class="upgrade-price">$1,200</div>
                         </div>
-                        <div class="upgrade-price">$800</div>
-                    </div>
-                    <div class="upgrade-option" data-category="wheels" data-price="1200">
-                        <div class="upgrade-info">
-                            <div class="upgrade-name">19" Racing Rims</div>
-                            <div class="upgrade-description">Premium forged aluminum with low-profile tires</div>
+                        <div class="upgrade-option" data-category="exhaust" data-price="850" data-hp="8" data-torque="5">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Sport Exhaust System</div>
+                                <div class="upgrade-description">Reduced backpressure for better flow and sound</div>
+                                <div class="upgrade-stats">
+                                    <div class="stat"><i class="fas fa-horse-head"></i> +8 HP</div>
+                                    <div class="stat"><i class="fas fa-bolt"></i> +5 lb-ft Torque</div>
+                                </div>
+                            </div>
+                            <div class="upgrade-price">$850</div>
                         </div>
-                        <div class="upgrade-price">$1,200</div>
-                    </div>
-                </div>
-
-                <div class="category">
-                    <h3>Performance</h3>
-                    <div class="upgrade-option" data-category="exhaust" data-price="450">
-                        <div class="upgrade-info">
-                            <div class="upgrade-name">Sport Exhaust System</div>
-                            <div class="upgrade-description">Enhanced sound and slight performance boost</div>
+                        <div class="upgrade-option" data-category="intake" data-price="450" data-hp="5" data-torque="3">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Cold Air Intake</div>
+                                <div class="upgrade-description">Improved airflow for better combustion</div>
+                                <div class="upgrade-stats">
+                                    <div class="stat"><i class="fas fa-horse-head"></i> +5 HP</div>
+                                    <div class="stat"><i class="fas fa-bolt"></i> +3 lb-ft Torque</div>
+                                </div>
+                            </div>
+                            <div class="upgrade-price">$450</div>
                         </div>
-                        <div class="upgrade-price">$450</div>
-                    </div>
-                    <div class="upgrade-option" data-category="engine" data-price="1200">
-                        <div class="upgrade-info">
-                            <div class="upgrade-name">ECU Tuning Chip</div>
-                            <div class="upgrade-description">+15 HP gain with optimized fuel mapping</div>
-                        </div>
-                        <div class="upgrade-price">$1,200</div>
-                    </div>
-                </div>
-
-                <div class="category">
-                    <h3>Exterior</h3>
-                    <div class="upgrade-option" data-category="spoiler" data-price="300">
-                        <div class="upgrade-info">
-                            <div class="upgrade-name">Rear Spoiler</div>
-                            <div class="upgrade-description">Adds downforce and sporty appearance</div>
-                        </div>
-                        <div class="upgrade-price">$300</div>
-                    </div>
-                    <div class="upgrade-option" data-category="lights" data-price="600">
-                        <div class="upgrade-info">
-                            <div class="upgrade-name">LED Lighting Package</div>
-                            <div class="upgrade-description">Upgraded headlights and taillights</div>
-                        </div>
-                        <div class="upgrade-price">$600</div>
                     </div>
                 </div>
 
                 <div class="category">
-                    <h3>Interior</h3>
-                    <div class="upgrade-option" data-category="seats" data-price="750">
-                        <div class="upgrade-info">
-                            <div class="upgrade-name">Sport Seats</div>
-                            <div class="upgrade-description">Leather-wrapped with enhanced bolstering</div>
+                    <h3><i class="fas fa-tire"></i> Wheels & Suspension</h3>
+                    <div class="upgrade-options">
+                        <div class="upgrade-option" data-category="wheels" data-price="1200" data-handling="15">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">19" Sport Alloy Wheels</div>
+                                <div class="upgrade-description">Lightweight forged alloys with performance tires</div>
+                                <div class="upgrade-stats">
+                                    <div class="stat"><i class="fas fa-tachometer-alt"></i> +15% Handling</div>
+                                </div>
+                            </div>
+                            <div class="upgrade-price">$1,200</div>
                         </div>
-                        <div class="upgrade-price">$750</div>
+                        <div class="upgrade-option" data-category="suspension" data-price="1800" data-handling="25">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Sport Suspension Kit</div>
+                                <div class="upgrade-description">Lowered springs and performance dampers</div>
+                                <div class="upgrade-stats">
+                                    <div class="stat"><i class="fas fa-tachometer-alt"></i> +25% Handling</div>
+                                </div>
+                            </div>
+                            <div class="upgrade-price">$1,800</div>
+                        </div>
+                        <div class="upgrade-option" data-category="brakes" data-price="950" data-handling="10">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Performance Brake Kit</div>
+                                <div class="upgrade-description">Upgraded rotors and calipers for better stopping</div>
+                                <div class="upgrade-stats">
+                                    <div class="stat"><i class="fas fa-tachometer-alt"></i> +10% Handling</div>
+                                </div>
+                            </div>
+                            <div class="upgrade-price">$950</div>
+                        </div>
                     </div>
-                    <div class="upgrade-option" data-category="audio" data-price="900">
-                        <div class="upgrade-info">
-                            <div class="upgrade-name">Premium Audio System</div>
-                            <div class="upgrade-description">8-speaker setup with amplified subwoofer</div>
+                </div>
+
+                <div class="category">
+                    <h3><i class="fas fa-palette"></i> Exterior Styling</h3>
+                    <div class="upgrade-options">
+                        <div class="upgrade-option" data-category="spoiler" data-price="350">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Rear Spoiler</div>
+                                <div class="upgrade-description">Adds downforce and sporty appearance</div>
+                            </div>
+                            <div class="upgrade-price">$350</div>
                         </div>
-                        <div class="upgrade-price">$900</div>
+                        <div class="upgrade-option" data-category="lights" data-price="600">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">LED Lighting Package</div>
+                                <div class="upgrade-description">Upgraded headlights, fog lights, and taillights</div>
+                            </div>
+                            <div class="upgrade-price">$600</div>
+                        </div>
+                        <div class="upgrade-option" data-category="bodykit" data-price="2200">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Full Body Kit</div>
+                                <div class="upgrade-description">Front lip, side skirts, and rear diffuser</div>
+                            </div>
+                            <div class="upgrade-price">$2,200</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <h3><i class="fas fa-couch"></i> Interior Upgrades</h3>
+                    <div class="upgrade-options">
+                        <div class="upgrade-option" data-category="seats" data-price="1200">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Sport Seats</div>
+                                <div class="upgrade-description">Leather-wrapped with enhanced bolstering</div>
+                            </div>
+                            <div class="upgrade-price">$1,200</div>
+                        </div>
+                        <div class="upgrade-option" data-category="audio" data-price="950">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Premium Audio System</div>
+                                <div class="upgrade-description">10-speaker setup with amplified subwoofer</div>
+                            </div>
+                            <div class="upgrade-price">$950</div>
+                        </div>
+                        <div class="upgrade-option" data-category="steering" data-price="450">
+                            <div class="upgrade-info">
+                                <div class="upgrade-name">Sport Steering Wheel</div>
+                                <div class="upgrade-description">Leather-wrapped with red stitching</div>
+                            </div>
+                            <div class="upgrade-price">$450</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="summary">
-            <div class="total-cost" id="totalCost">Total: $0</div>
+        <div class="summary-panel">
+            <div class="total-cost">
+                <i class="fas fa-tag"></i>
+                <span id="totalCost">Total: $0</span>
+            </div>
             <div class="selected-upgrades" id="selectedUpgrades">
                 <!-- Selected upgrades will appear here -->
             </div>
-            <button class="reset-btn" onclick="resetSelections()">Reset All Upgrades</button>
+            <div class="action-buttons">
+                <button class="action-btn reset-btn" onclick="resetSelections()">
+                    <i class="fas fa-undo"></i> Reset All
+                </button>
+                <button class="action-btn purchase-btn" onclick="purchaseUpgrades()">
+                    <i class="fas fa-shopping-cart"></i> Purchase Upgrades
+                </button>
+            </div>
         </div>
     </div>
 
     <script>
+        // Initial performance values
+        let baseHP = 158;
+        let baseTorque = 138;
+        let baseHandling = 50; // Percentage for meter
+        
+        let currentHP = baseHP;
+        let currentTorque = baseTorque;
+        let currentHandling = baseHandling;
+        
         let totalCost = 0;
         const selectedUpgrades = {};
         const partElements = document.querySelectorAll('.car-part');
         const upgradeOptions = document.querySelectorAll('.upgrade-option');
+        const viewButtons = document.querySelectorAll('.view-btn');
 
         // Initialize
+        updatePerformanceMeters();
         updateSummary();
 
         // Add click events to upgrade options
@@ -340,6 +797,9 @@
             option.addEventListener('click', function() {
                 const category = this.getAttribute('data-category');
                 const price = parseInt(this.getAttribute('data-price'));
+                const hpGain = parseInt(this.getAttribute('data-hp') || 0);
+                const torqueGain = parseInt(this.getAttribute('data-torque') || 0);
+                const handlingGain = parseInt(this.getAttribute('data-handling') || 0);
                 
                 // Remove selected class from other options in same category
                 document.querySelectorAll(`.upgrade-option[data-category="${category}"]`).forEach(opt => {
@@ -352,12 +812,24 @@
                 // Update selection and cost
                 selectedUpgrades[category] = {
                     name: this.querySelector('.upgrade-name').textContent,
-                    price: price
+                    price: price,
+                    hpGain: hpGain,
+                    torqueGain: torqueGain,
+                    handlingGain: handlingGain
                 };
                 
                 updateTotalCost();
+                updatePerformance();
                 updateSummary();
                 highlightPart(category);
+            });
+        });
+
+        // Add click events to view buttons
+        viewButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                viewButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
             });
         });
 
@@ -382,9 +854,47 @@
             });
         }
 
+        function updatePerformance() {
+            // Reset to base values
+            currentHP = baseHP;
+            currentTorque = baseTorque;
+            currentHandling = baseHandling;
+            
+            // Add gains from selected upgrades
+            Object.values(selectedUpgrades).forEach(upgrade => {
+                currentHP += upgrade.hpGain;
+                currentTorque += upgrade.torqueGain;
+                currentHandling += upgrade.handlingGain;
+            });
+            
+            updatePerformanceMeters();
+        }
+
+        function updatePerformanceMeters() {
+            // Update HP meter (max 250 HP for scale)
+            const hpPercentage = Math.min(100, (currentHP / 250) * 100);
+            document.getElementById('hp-meter').style.width = `${hpPercentage}%`;
+            document.getElementById('hp-value').textContent = `${currentHP} HP`;
+            
+            // Update torque meter (max 200 lb-ft for scale)
+            const torquePercentage = Math.min(100, (currentTorque / 200) * 100);
+            document.getElementById('torque-meter').style.width = `${torquePercentage}%`;
+            document.getElementById('torque-value').textContent = `${currentTorque} lb-ft`;
+            
+            // Update handling meter
+            const handlingPercentage = Math.min(100, currentHandling);
+            document.getElementById('handling-meter').style.width = `${handlingPercentage}%`;
+            
+            // Set handling text based on value
+            let handlingText = "Standard";
+            if (currentHandling >= 70) handlingText = "Sport";
+            if (currentHandling >= 85) handlingText = "Track";
+            document.getElementById('handling-value').textContent = handlingText;
+        }
+
         function updateTotalCost() {
             totalCost = Object.values(selectedUpgrades).reduce((sum, upgrade) => sum + upgrade.price, 0);
-            document.getElementById('totalCost').textContent = `Total: $${totalCost}`;
+            document.getElementById('totalCost').textContent = `Total: $${totalCost.toLocaleString()}`;
         }
 
         function updateSummary() {
@@ -395,11 +905,16 @@
                 const item = document.createElement('div');
                 item.className = 'upgrade-item';
                 item.innerHTML = `
-                    <strong>${upgrade.name}</strong><br>
-                    <span>$${upgrade.price}</span>
+                    <div class="upgrade-item-name">${upgrade.name}</div>
+                    <div class="upgrade-item-price">$${upgrade.price.toLocaleString()}</div>
                 `;
                 container.appendChild(item);
             });
+            
+            // If no upgrades selected, show message
+            if (Object.keys(selectedUpgrades).length === 0) {
+                container.innerHTML = '<div class="upgrade-item" style="justify-content: center; grid-column: 1 / -1;">No upgrades selected</div>';
+            }
         }
 
         function resetSelections() {
@@ -415,12 +930,27 @@
             
             totalCost = 0;
             updateTotalCost();
+            updatePerformance();
             updateSummary();
             
             // Remove highlights
             partElements.forEach(part => {
                 part.classList.remove('part-highlight');
             });
+        }
+
+        function purchaseUpgrades() {
+            if (totalCost === 0) {
+                alert("Please select at least one upgrade before purchasing.");
+                return;
+            }
+            
+            const confirmPurchase = confirm(`You are about to purchase upgrades totaling $${totalCost.toLocaleString()}. Continue?`);
+            
+            if (confirmPurchase) {
+                alert("Thank you for your purchase! Your Honda Civic upgrades will be installed at your nearest authorized dealer.");
+                // In a real application, this would process the payment
+            }
         }
     </script>
 </body>
